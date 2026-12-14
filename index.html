@@ -11,21 +11,21 @@
 <meta property="og:url" content="https://yuvalsatat.github.io/crushit/">
 <meta property="og:title" content="Hannah, let's crush Wednesday">
 <meta property="og:description" content="A little prep room for your interview. About 15 minutes, and it saves as you go.">
-<meta property="og:image" content="https://yuvalsatat.github.io/crushit/og-v1.png">
-<meta property="og:image:secure_url" content="https://yuvalsatat.github.io/crushit/og-v1.png">
+<meta property="og:image" content="https://yuvalsatat.github.io/crushit/og-v2.png">
+<meta property="og:image:secure_url" content="https://yuvalsatat.github.io/crushit/og-v2.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Hannah, I heard you have an interview on Wednesday. Let's crush it.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://yuvalsatat.github.io/crushit/og-v1.png">
+<meta name="twitter:image" content="https://yuvalsatat.github.io/crushit/og-v2.png">
 <meta name="theme-color" content="#F4EEE4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23E5472D%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2219%22 font-family=%22Georgia%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22%3EH%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Inter:wght@400;500;600;700&family=Rye&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#F4EEE4;--card:#FFFDF9;--ink:#1C1B20;--soft:#6B6670;--line:#E4DCCF;--hot:#E5472D;--hot2:#C83A22;--scrub:#2E6E68;--sun:#FFD54A;--r:16px}
+:root{--paper:#F4EEE4;--card:#FFFDF9;--ink:#1C1B20;--soft:#6B6670;--line:#E4DCCF;--hot:#E5472D;--hot2:#C83A22;--scrub:#1F5C3A;--pine:#1F5C3A;--gold:#E3A72F;--sun:#FFD54A;--r:16px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}
 body{min-height:100vh;min-height:100dvh}
@@ -37,20 +37,33 @@ em.hl{font-style:italic;font-weight:600;color:var(--hot)}
 .screen{display:none;animation:in .35s ease}
 .screen.on{display:block}
 @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* christmas + texas */
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:2}
+.lights{display:block;width:calc(100% + 40px);height:46px;margin:0 -20px 6px;overflow:visible}
+.lights .b{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+.tx{display:inline-flex;align-items:center;gap:8px;font:400 14px Rye,Georgia,serif;letter-spacing:.08em;color:var(--pine);border:1.5px solid var(--pine);border-radius:999px;padding:6px 14px 5px 8px;background:var(--card)}
+.tx svg{flex:none}
+.star-bg{position:absolute;right:-18px;bottom:-22px;width:120px;height:120px;opacity:.13;pointer-events:none}
+.holly{display:inline-block;vertical-align:-3px;margin-left:6px}
+@media (prefers-reduced-motion:reduce){.lights .b{animation:none}#snow{display:none}}
 /* top bar */
 .top{position:sticky;top:0;z-index:5;background:var(--paper);padding:calc(10px + env(safe-area-inset-top)) 20px 10px;margin:calc(-18px - env(safe-area-inset-top)) -20px 18px;display:none}
 .top.on{display:block}
 .top .row{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:600;color:var(--soft)}
 .top .row b{color:var(--ink)}
-.bar{height:8px;background:var(--line);border-radius:8px;margin-top:8px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--hot);border-radius:8px;transition:width .4s ease}
+.bar{height:10px;background:var(--line);border-radius:8px;margin-top:9px;position:relative}
+.bar i{display:block;height:100%;width:0;border-radius:8px;transition:width .4s ease;position:relative;background:repeating-linear-gradient(-45deg,var(--hot) 0 7px,#fff 7px 12px);background-size:17px 17px;animation:cane 1.2s linear infinite}
+@keyframes cane{to{background-position:17px 0}}
+.bar i:after{content:'';position:absolute;right:-11px;top:-7px;width:24px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l3.1 7.1 7.7.7-5.8 5.1 1.8 7.6L12 18l-6.8 4 1.8-7.6-5.8-5.1 7.7-.7z' fill='%23E3A72F' stroke='%231C1B20' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 .saved{font-size:12px;color:var(--scrub);opacity:0;transition:opacity .3s}
 .saved.on{opacity:1}
 /* intro */
 .hero{padding-top:18px}
 .hero h1{font-size:46px}
 .hero .big{display:block;color:var(--hot);font-size:52px;margin-top:12px}
-.note{background:var(--card);border:1.5px solid var(--ink);border-radius:var(--r);padding:20px 20px 16px;margin:26px 0 10px;box-shadow:5px 5px 0 var(--ink);font-size:16.5px}
+.note{position:relative;overflow:hidden;background:var(--card);border:1.5px solid var(--ink);border-radius:var(--r);padding:20px 20px 16px;margin:26px 0 10px;box-shadow:5px 5px 0 var(--ink);font-size:16.5px}
 .note p{margin:0 0 12px}
 .sig{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;font-size:22px;margin-top:4px}
 .fine{font-size:13.5px;color:var(--soft);margin:16px 2px 0}
@@ -66,12 +79,12 @@ textarea.sm{min-height:72px}
 input:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(229,71,45,.18)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{font:inherit;font-size:15.5px;font-weight:600;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:11px 16px;cursor:pointer;touch-action:manipulation;transition:all .15s}
-.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fff}
 .chip.wide{border-radius:14px;text-align:left;width:100%;padding:14px 16px}
 .chip.wide small{display:block;font-weight:500;opacity:.75;font-size:13.5px;margin-top:2px}
 .story{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:16px 16px 4px;margin:0 0 18px}
 .story h3{font-family:Fraunces,Georgia,serif;font-size:22px;margin:0 0 2px;font-weight:800}
-.story .n{display:inline-block;background:var(--hot);color:#fff;font:700 12px Inter;border-radius:6px;padding:2px 7px;margin-right:6px;vertical-align:3px}
+.story .n{display:inline-block;background:var(--pine);color:#fff;font:700 12px Inter;border-radius:6px;padding:2px 7px;margin-right:6px;vertical-align:3px}
 .story .f{margin-bottom:14px}
 .story label.q{font-size:14.5px}
 .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--scrub);margin-bottom:8px}
@@ -99,10 +112,11 @@ input:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(229
 .ring .t{position:absolute;inset:0;display:grid;place-items:center;font:700 18px Inter;font-variant-numeric:tabular-nums}
 .timer .btn{padding:12px 18px;font-size:16px}
 .timer .msg{font-size:14px;color:var(--soft)}
+.qcard{position:relative;overflow:hidden}
 /* end */
 .day{margin:0 0 16px}
 .day h4{margin:0 0 8px;font-size:15px}
-.done-card{background:var(--ink);color:#fff;border-radius:var(--r);padding:22px;margin-top:18px;display:none}
+.done-card{position:relative;overflow:hidden;background:var(--pine);color:#fff;border-radius:var(--r);padding:22px;margin-top:18px;display:none}
 .done-card h2{color:#fff;font-size:30px}
 .done-card p{margin:10px 0 0;color:#d9d4dd}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-weight:600;font-size:14.5px;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:all .3s;z-index:9;white-space:nowrap}
@@ -111,6 +125,7 @@ input:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(229
 </style>
 </head>
 <body>
+<canvas id="snow" aria-hidden="true"></canvas>
 <div class="wrap">
   <div class="top" id="top">
     <div class="row"><span id="stepName"><b>Step 1 of 7</b></span><span class="saved" id="saved">Saved</span></div>
@@ -119,12 +134,15 @@ input:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(229
 
   <!-- intro -->
   <section class="screen hero" id="s-intro">
-    <h1>Hannah, I heard you have an interview on Wednesday.<span class="big serif">Let's crush it.</span></h1>
+    <svg class="lights" data-lights aria-hidden="true"></svg>
+    <span class="tx"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.1 7.1 7.7.7-5.8 5.1 1.8 7.6L12 18l-6.8 4 1.8-7.6-5.8-5.1 7.7-.7z" fill="#E3A72F" stroke="#1C1B20" stroke-width="1.3" stroke-linejoin="round"/></svg>NEXT STOP: DALLAS, TX</span>
+    <h1 style="margin-top:18px">Hannah, I heard you have an interview on Wednesday.<span class="big serif">Let's crush it.</span></h1>
     <div class="note">
-      <p>So I made you a little prep room.</p>
+      <p>So I made you a little prep room. Call it an early Christmas present.</p>
       <p>Tell me about the job and about you, and I'll help you get ready from every side: the stories you tell, the question you're secretly scared of, the money talk, and what you ask them back.</p>
       <p>It takes about 15 minutes. It saves as you go, so you can stop and come back whenever. Only I see what you write here.</p>
       <div class="sig">Yuval</div>
+      <svg class="star-bg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.1 7.1 7.7.7-5.8 5.1 1.8 7.6L12 18l-6.8 4 1.8-7.6-5.8-5.1 7.7-.7z" fill="#E3A72F"/></svg>
     </div>
     <button class="btn go block" id="introGo" type="button" style="margin-top:22px">Let's go</button>
     <p class="fine">Answer what you can, skip what you can't. "No idea yet" is a real answer.</p>
@@ -160,7 +178,7 @@ input:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(229
     <div class="f"><label class="q" for="years">How long have you been doing it?</label><input type="text" id="years" data-q="Years in the role" autocomplete="off"></div>
     <div class="f"><label class="q" for="certs">Licenses and certifications</label><span class="hint">Everything you've got, even the ones that feel obvious.</span><textarea class="sm" id="certs" data-q="Certifications"></textarea></div>
     <div class="f"><label class="q" for="proud">What work are you proudest of?</label><span class="hint">A case, a skill, a thing people come to you for.</span><textarea id="proud" data-q="Proudest work"></textarea></div>
-    <div class="f"><label class="q" for="why_dallas">Why Dallas?</label><textarea class="sm" id="why_dallas" data-q="Why Dallas"></textarea></div>
+    <div class="f"><label class="q" for="why_dallas">Why Dallas?</label><span class="hint">Besides the sunshine.</span><textarea class="sm" id="why_dallas" data-q="Why Dallas"></textarea></div>
     <div class="f"><label class="q" for="why_now">Why now?</label><span class="hint">They'll ask. Let's have a good answer ready.</span><textarea class="sm" id="why_now" data-q="Why now"></textarea></div>
   </section>
 
@@ -199,7 +217,7 @@ input:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(229
     <div class="f"><label class="q" for="start">When could you start?</label><input type="text" id="start" data-q="Start date" autocomplete="off"></div>
     <div class="f"><label class="q">The move to Dallas</label>
       <div class="chips" id="reloc" data-q="Relocation"><button class="chip" type="button">I've got it handled</button><button class="chip" type="button">I'd want their help with it</button><button class="chip" type="button">Haven't figured it out yet</button></div></div>
-    <div class="f"><label class="q" for="reloc_note">Anything about the move?</label><span class="hint">Timing, housing, things you'd want them to cover.</span><textarea class="sm" id="reloc_note" data-q="Relocation notes"></textarea></div>
+    <div class="f"><label class="q" for="reloc_note">Anything about the move?</label><span class="hint">Timing, housing, things you'd want them to cover. Cowboy boots not included.</span><textarea class="sm" id="reloc_note" data-q="Relocation notes"></textarea></div>
     <div class="f"><label class="q" for="ask_them">Questions you want to ask them</label><span class="hint">Even half formed ones. We'll sharpen them.</span><textarea id="ask_them" data-q="Questions she wants to ask them"></textarea></div>
   </section>
 
@@ -221,7 +239,7 @@ input:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(229
   <section class="screen" id="s-pintro">
     <span class="pbadge">Practice</span>
     <h2 style="margin-top:12px">Warm-up round</h2>
-    <p class="lead">Questions that come up a lot in surgery center and OR interviews, one at a time. Two minutes each. Say it out loud, then type the short version so we can work on it.</p>
+    <p class="lead">Questions that come up a lot in surgery center and OR interviews, one at a time. Two minutes each. Grab a hot chocolate, say it out loud, then type the short version so we can work on it.</p>
     <div class="note" style="box-shadow:none;border-style:dashed">
       <p style="margin:0"><b>Heads up:</b> this is practice, not the company's list. Nobody knows exactly what they'll ask. If you can answer these, you can handle whatever they throw at you.</p>
     </div>
@@ -232,7 +250,7 @@ input:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(229
   <!-- practice -->
   <section class="screen" id="s-practice">
     <span class="pbadge">Practice</span>
-    <div class="qcard"><div class="num" id="pNum">Question 1 of 12</div><div class="qt" id="pQ"></div><div class="tip" id="pTip"></div></div>
+    <div class="qcard"><svg class="star-bg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.1 7.1 7.7.7-5.8 5.1 1.8 7.6L12 18l-6.8 4 1.8-7.6-5.8-5.1 7.7-.7z" fill="#E3A72F"/></svg><div class="num" id="pNum">Question 1 of 12</div><div class="qt" id="pQ"></div><div class="tip" id="pTip"></div></div>
     <div class="timer">
       <div class="ring"><svg width="74" height="74"><circle cx="37" cy="37" r="32" fill="none" stroke="#E4DCCF" stroke-width="7"/><circle id="ringArc" cx="37" cy="37" r="32" fill="none" stroke="#E5472D" stroke-width="7" stroke-linecap="round" stroke-dasharray="201.06" stroke-dashoffset="0"/></svg><div class="t" id="pT">2:00</div></div>
       <div><button class="btn dark" id="pGo" type="button">Start timer</button><div class="msg" id="pMsg">Out loud first. Then type it.</div></div>
@@ -243,13 +261,14 @@ input:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(229
 
   <!-- end -->
   <section class="screen" id="s-end">
+    <svg class="lights" data-lights aria-hidden="true"></svg>
     <h2>That's everything.<br><em class="hl">Thank you.</em></h2>
     <p class="lead">Now the fun part: a mock interview on a call before Wednesday. I ask, you answer, until it feels easy. Pick 2 or 3 times that work for you.</p>
     <div class="tag">Seattle time</div>
     <div id="slots"></div>
     <div class="f"><label class="q" for="slot_other">None of these work?</label><span class="hint">Tell me a time that does.</span><input type="text" id="slot_other" autocomplete="off"></div>
     <div class="count" id="slotCount">Pick 2 or 3.</div>
-    <div class="done-card" id="doneCard"><h2>Got it.</h2><p>I'll lock in one of those and text you. Wednesday is going to go great.</p><p style="color:#fff;font-family:Fraunces,Georgia,serif;font-style:italic;font-size:20px;margin-top:14px">Yuval</p></div>
+    <div class="done-card" id="doneCard"><h2>Got it.</h2><p>I'll lock in one of those and text you. Wednesday is going to go great.</p><p>Best Christmas present this year? A Texas sized offer.</p><p style="color:#fff;font-family:Fraunces,Georgia,serif;font-style:italic;font-size:20px;margin-top:14px">Yuval</p><svg class="star-bg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.1 7.1 7.7.7-5.8 5.1 1.8 7.6L12 18l-6.8 4 1.8-7.6-5.8-5.1 7.7-.7z" fill="#E3A72F"/></svg></div>
     <button class="link" id="practiceAgain" type="button" style="display:block;margin:18px auto 0">Practice a few more questions</button>
   </section>
 </div>
@@ -391,6 +410,19 @@ function sendSlots(){var n=st.slots.length,o=($('slot_other').value||'').trim();
  st.slotsSent=1;save();$('doneCard').style.display='block';$('nextBtn').textContent='Update my times';$('doneCard').scrollIntoView({behavior:'smooth',block:'center'})}
 buildSlots();
 if(st.slotsSent)$('doneCard').style.display='block';
+
+/* ---------- lights + snow ---------- */
+function lights(svg){var W=svg.getBoundingClientRect().width||400,H=46,n=Math.max(8,Math.round(W/34)),C=['#E5472D','#1F5C3A','#E3A72F','#2B6CB0'];
+ svg.setAttribute('viewBox','0 0 '+W+' '+H);var sag=function(x){var t=x/W;return 8+18*Math.sin(Math.PI*((t*2)%1))};var d='M0 '+sag(0);for(var x=4;x<=W;x+=4)d+=' L'+x+' '+sag(x).toFixed(1);
+ var h='<path d="'+d+'" fill="none" stroke="#1C1B20" stroke-width="1.6"/>';
+ for(var i=0;i<n;i++){var bx=(i+.5)*W/n,by=sag(bx);h+='<g transform="translate('+bx.toFixed(1)+' '+by.toFixed(1)+')"><rect x="-3" y="-1" width="6" height="5" rx="1" fill="#1C1B20"/><ellipse class="b" style="animation-delay:'+(i%4*0.6)+'s" cx="0" cy="11" rx="5.5" ry="8" fill="'+C[i%4]+'" stroke="#1C1B20" stroke-width="1.3"/></g>'}
+ svg.innerHTML=h}
+function allLights(){document.querySelectorAll('[data-lights]').forEach(function(s){if(s.getBoundingClientRect().width)lights(s)})}
+var _show=show;show=function(n){_show(n);allLights()};window.addEventListener('resize',allLights);
+(function(){var c=$('snow');if(!c||!c.getContext||window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;var x=c.getContext('2d'),f=[],w,h,dpr=Math.min(2,window.devicePixelRatio||1);
+ function size(){w=innerWidth;h=innerHeight;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0)}size();addEventListener('resize',size);
+ for(var i=0;i<42;i++)f.push({x:Math.random()*w,y:Math.random()*h,r:1+Math.random()*2.6,s:.25+Math.random()*.7,p:Math.random()*6});
+ function tick(t){if(document.visibilityState!=='hidden'){x.clearRect(0,0,w,h);x.fillStyle='rgba(150,170,195,.55)';f.forEach(function(k){k.y+=k.s;k.x+=Math.sin(t/1600+k.p)*.3;if(k.y>h+4){k.y=-4;k.x=Math.random()*w}x.beginPath();x.arc(k.x,k.y,k.r,0,7);x.fill()})}requestAnimationFrame(tick)}requestAnimationFrame(tick)})();
 
 /* ---------- start ---------- */
 if(!st.opened){st.opened=1;save();row('0. Opened','Opened the page',document.referrer?'from '+document.referrer.split('/')[2]:'yes')}
