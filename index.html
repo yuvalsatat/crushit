@@ -263,40 +263,15 @@ input:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(229
   <section class="screen" id="s-end">
     <svg class="lights" data-lights aria-hidden="true"></svg>
     <h2>That's everything.<br><em class="hl">Thank you.</em></h2>
-    <p class="lead">Now the fun part: a mock interview on a call before Wednesday. I ask, you answer, until it feels easy. Pick 2 or 3 times that work for you.</p>
-    <div class="tag">Seattle time</div>
-    <div id="slots"></div>
-    <div class="f"><label class="q" for="slot_other">None of these work?</label><span class="hint">Tell me a time that does.</span><input type="text" id="slot_other" autocomplete="off"></div>
-    <div class="count" id="slotCount">Pick 2 or 3.</div>
-    <div class="done-card" id="doneCard"><h2>Got it.</h2><p>I'll lock one in and text you.</p><button class="btn block" id="toRun" type="button" style="margin-top:16px;background:#fff;color:var(--pine)">One more thing</button><svg class="star-bg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.1 7.1 7.7.7-5.8 5.1 1.8 7.6L12 18l-6.8 4 1.8-7.6-5.8-5.1 7.7-.7z" fill="#E3A72F"/></svg></div>
-    <button class="link" id="skipCall" type="button" style="display:block;margin:14px auto 0">Skip the call</button>
-    <button class="link" id="practiceAgain" type="button" style="display:block;margin:0 auto">Practice a few more questions</button>
-  </section>
-
-  <!-- run + food -->
-  <section class="screen" id="s-run">
-    <svg class="lights" data-lights aria-hidden="true"></svg>
-    <span class="tx"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.1 7.1 7.7.7-5.8 5.1 1.8 7.6L12 18l-6.8 4 1.8-7.6-5.8-5.1 7.7-.7z" fill="#E3A72F" stroke="#1C1B20" stroke-width="1.3" stroke-linejoin="round"/></svg><span id="runTag">TUESDAY · SEATTLE</span></span>
-    <h2 id="runH" style="margin-top:16px">A run tomorrow?</h2>
-    <p class="lead" id="runLead">The day before a big interview, the best prep is a clear head. An easy run, then food. I'll quiz you on the way if you want, or we don't say the word "interview" once.</p>
-    <div class="f"><label class="q">Are you in?</label>
-      <div class="chips" id="run_in" data-q="Run tomorrow?"><button class="chip" type="button">I'm in</button><button class="chip" type="button" id="runLaterChip">Not tomorrow, after Wednesday?</button><button class="chip" type="button">Not this time</button></div></div>
-    <div id="runYes" style="display:none">
-      <div class="f"><label class="q">What time?</label><span class="hint">Pick one or two. Seattle time.</span><div class="chips" id="runSlots"></div></div>
-      <div class="f"><label class="q">Pace</label>
-        <div class="chips" id="run_pace" data-q="Pace"><button class="chip" type="button">Easy, we can talk</button><button class="chip" type="button">Somewhere in the middle</button><button class="chip" type="button">Push me</button></div></div>
-      <div class="f"><label class="q">Interview talk on the run?</label>
-        <div class="chips" id="run_quiz" data-q="Interview questions on the run"><button class="chip" type="button">Quiz me while we run</button><button class="chip" type="button">No interview talk, just run</button></div></div>
-      <div class="f"><label class="q" for="run_route">A favorite route?</label><span class="hint">Or the neighborhood you'd want to start from.</span><input type="text" id="run_route" data-q="Route or neighborhood" autocomplete="off"></div>
+    <span class="tx" style="margin-top:20px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.1 7.1 7.7.7-5.8 5.1 1.8 7.6L12 18l-6.8 4 1.8-7.6-5.8-5.1 7.7-.7z" fill="#E3A72F" stroke="#1C1B20" stroke-width="1.3" stroke-linejoin="round"/></svg>THE PLAN</span>
+    <div class="done-card" style="display:block;margin-top:14px">
+      <p class="serif" style="color:#fff;font-size:30px;line-height:1.1;margin:0">Tomorrow, 4 PM:<br>we run together.</p>
+      <p style="font-size:18px">Then food. Then Narcos.</p>
+      <p style="font-size:18px;color:#fff;font-weight:600">And! Claude and I get you ready for Wednesday's interview.</p>
+      <p>Best Christmas present this year? A Texas-sized offer.</p>
+      <p style="color:#fff;font-family:Fraunces,Georgia,serif;font-style:italic;font-size:20px;margin-top:14px">Yuval</p><svg class="star-bg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.1 7.1 7.7.7-5.8 5.1 1.8 7.6L12 18l-6.8 4 1.8-7.6-5.8-5.1 7.7-.7z" fill="#E3A72F"/></svg>
     </div>
-    <div id="runLater" style="display:none">
-      <div class="f"><label class="q" for="run_later">When works after Wednesday?</label><span class="hint">A celebration run. Or just the food part, no judgment.</span><input type="text" id="run_later" data-q="After Wednesday instead" autocomplete="off"></div>
-    </div>
-    <div id="runFood" style="display:none">
-      <div class="f"><label class="q">Food after</label><span class="hint">Pick all that sound good.</span>
-        <div class="chips" data-multi id="run_food" data-q="Food after"><button class="chip" type="button">Coffee and pastries</button><button class="chip" type="button">Brunch</button><button class="chip" type="button">Tacos</button><button class="chip" type="button">Pho</button><button class="chip" type="button">Breakfast tacos, it's practice for Texas</button><button class="chip" type="button">You pick</button></div></div>
-    </div>
-    <div class="done-card" id="runDone"><h2 id="runDoneH">Perfect.</h2><p id="runDoneP">I'll text you where and when.</p><p>Best Christmas present this year? A Texas-sized offer.</p><p style="color:#fff;font-family:Fraunces,Georgia,serif;font-style:italic;font-size:20px;margin-top:14px">Yuval</p><svg class="star-bg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.1 7.1 7.7.7-5.8 5.1 1.8 7.6L12 18l-6.8 4 1.8-7.6-5.8-5.1 7.7-.7z" fill="#E3A72F"/></svg></div>
+    <button class="link" id="practiceAgain" type="button" style="display:block;margin:18px auto 0">Practice a few more questions</button>
   </section>
 </div>
 
@@ -356,27 +331,23 @@ function show(name){st.screen=name;save();
   $('top').classList.toggle('on',isStep||name==='practice');
   if(isStep){$('stepName').innerHTML='<b>Step '+n+' of 7</b> · '+STEPS[n-1];$('barFill').style.width=(n/7*100)+'%'}
   if(name==='practice'){$('stepName').innerHTML='<b>Practice</b> · not the company\'s questions';$('barFill').style.width='100%'}
-  var nav=$('nav');nav.classList.toggle('on',name!=='pintro'&&name!=='intro');$('introGo').textContent=(st.started?'Pick up where you left off':"Let's go");
-  $('backBtn').style.display=(name==='intro'||name==='end')?'none':'';if(name==='run')runVis();
+  var nav=$('nav');nav.classList.toggle('on',name!=='pintro'&&name!=='intro'&&name!=='end');$('introGo').textContent=(st.started?'Pick up where you left off':"Let's go");
+  $('backBtn').style.display=(name==='intro'||name==='end')?'none':'';if(name==='end'&&!st.sent.end){row('9. The end','Reached the plan screen','yes');st.sent.end=1;save()}
   var nx=$('nextBtn');nx.disabled=false;
   if(name==='intro')nx.textContent=(st.started?'Pick up where you left off':"Let's go");
   else if(name==='7')nx.textContent='Finish';
   else if(name==='practice')nx.textContent='Save & next';
-  else if(name==='end'){nx.textContent=st.slotsSent?'Update my times':'Send my times';updateSlots()}
-  else if(name==='run'){nx.textContent=st.runSent?'Update':'Send'}
-  else nx.textContent='Next';
+    else nx.textContent='Next';
   if(name==='practice')renderQ();
   window.scrollTo(0,0)}
 $('nextBtn').addEventListener('click',function(){var s=st.screen;var n=parseInt(s,10);
   if(s==='intro'){if(!st.started){st.started=1;save();row('0. Opened','Opened the page','pressed Let\'s go'+(document.referrer?' · from '+document.referrer.split('/')[2]:''))}show(st.resume&&st.resume!=='intro'?st.resume:'1');return}
   if(!isNaN(n)){sendStep(n);if(n<7){show(String(n+1))}else{toast('Saved. Thank you!');show('pintro')}return}
   if(s==='practice'){savePractice(true);return}
-  if(s==='end'){sendSlots();return}
-  if(s==='run'){sendRun();return}});
+});
 $('backBtn').addEventListener('click',function(){var s=st.screen;var n=parseInt(s,10);
   if(!isNaN(n)){sendStep(n);show(n===1?'intro':String(n-1));return}
-  if(s==='practice'){stopTimer();show('pintro');return}
-  if(s==='run'){show('end');return}});
+  if(s==='practice'){stopTimer();show('pintro');return}});
 $('introGo').addEventListener('click',function(){st.screen='intro';$('nextBtn').click()});
 $('pStart').addEventListener('click',function(){show('practice')});
 $('pSkip').addEventListener('click',function(){row('Practice','Practice round','skipped for now');show('end')});
@@ -418,57 +389,7 @@ function savePractice(next){var a=Q();var it=a[st.p.i];var txt=$('pA').value.tri
  if(st.p.i>=a.length-1){st.p.i=0;save();toast('Practice round done');show('end');return}
  st.p.i++;save();renderQ();window.scrollTo(0,0)}
 
-/* ---------- mock interview times (Seattle) ---------- */
-var DAYS=[{d:'Mon, Dec 14',y:14,h:[17,18,19,20,21]},{d:'Tue, Dec 15',y:15,h:[8,10,12,15,17,18,19,20,21]},{d:'Wed, Dec 16 · quick warm-up before the big one',y:16,h:[7,8]}];
-function fmt(h){return (h%12||12)+(h<12?' AM':' PM')}
-function slotTime(y,h){return Date.UTC(2026,11,y,h+8,0)} // PST = UTC-8
-function buildSlots(){var box=$('slots');box.innerHTML='';var now=Date.now();
- DAYS.forEach(function(D){var hs=D.h.filter(function(h){return slotTime(D.y,h)>now+30*60000});if(!hs.length)return;
-  var w=document.createElement('div');w.className='day';w.innerHTML='<h4>'+D.d+'</h4>';var c=document.createElement('div');c.className='chips';
-  hs.forEach(function(h){var label=D.d.split(' ·')[0]+', '+fmt(h);var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=fmt(h);b.setAttribute('aria-pressed',st.slots.indexOf(label)>-1?'true':'false');
-   b.addEventListener('click',function(){var i=st.slots.indexOf(label);if(i>-1){st.slots.splice(i,1);b.setAttribute('aria-pressed','false')}else{if(st.slots.length>=3){toast('Three is plenty');return}st.slots.push(label);b.setAttribute('aria-pressed','true')}save();updateSlots()});c.appendChild(b)});
-  w.appendChild(c);box.appendChild(w)});
- if(!box.children.length)box.innerHTML='<p class="lead">Wednesday is basically here. Tell me below when works and I\'ll make it happen.</p>'}
-$('slot_other').addEventListener('input',function(){st.v.slot_other=$('slot_other').value;save();updateSlots()});
-if(st.v.slot_other)$('slot_other').value=st.v.slot_other;
-function updateSlots(){var n=st.slots.length,o=($('slot_other').value||'').trim();
- $('slotCount').textContent=n?(n+' picked'+(n<2&&!o?'. One more?':'. ')):'Pick 2 or 3.';
- $('nextBtn').disabled=!(n>=1||o)}
-function sendSlots(){var n=st.slots.length,o=($('slot_other').value||'').trim();if(!n&&!o)return;
- if(n<2&&!o){toast('Pick at least 2, or tell me a time');return}
- var v=st.slots.join(' | ')+(o?(n?' | ':'')+'Other: '+o:'');
- if(v!==st.sent.slots){row('Mock interview call','Times that work for her (Seattle time)',v);st.sent.slots=v}
- st.slotsSent=1;save();$('doneCard').style.display='block';toast('Times sent');setTimeout(function(){show('run')},900)}
-buildSlots();
-if(st.slotsSent)$('doneCard').style.display='block';
-$('toRun').addEventListener('click',function(){show('run')});
-$('skipCall').addEventListener('click',function(){if(!st.sent.skipcall){row('Mock interview call','Times that work for her (Seattle time)','skipped the call');st.sent.skipcall=1;save()}show('run')});
 
-/* ---------- run + food ---------- */
-var RUN_H=[8,9,10,12,14,15];
-function seattleDay(){return new Date(Date.now()-8*3600000).getUTCDate()}
-function runOpen(){var now=Date.now();return RUN_H.filter(function(h){return slotTime(15,h)>now+45*60000})}
-st.runSlots=st.runSlots||[];
-function runSetup(){var hs=runOpen(),box=$('runSlots');box.innerHTML='';
- if(!hs.length){$('runTag').textContent='AFTER WEDNESDAY · SEATTLE';$('runH').textContent='A celebration run after Wednesday?';$('runLead').textContent='You worked hard for this. Once the interview is done: an easy run, then food, and zero interview talk unless you want it.';$('runLaterChip').style.display='none';return}
- var today=seattleDay()===15;$('runTag').textContent='TUESDAY, DEC 15 · SEATTLE';$('runH').textContent=today?'A run today?':'A run tomorrow?';$('runLaterChip').childNodes[0].textContent=(today?'Not today':'Not tomorrow')+', after Wednesday?';
- hs.forEach(function(h){var label='Tue, Dec 15, '+fmt(h);var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=fmt(h);b.setAttribute('aria-pressed',st.runSlots.indexOf(label)>-1?'true':'false');
-  b.addEventListener('click',function(){var i=st.runSlots.indexOf(label);if(i>-1){st.runSlots.splice(i,1);b.setAttribute('aria-pressed','false')}else{if(st.runSlots.length>=2){toast('Two is plenty');return}st.runSlots.push(label);b.setAttribute('aria-pressed','true')}save();runVis()});box.appendChild(b)})}
-function runVis(){var v=val($('run_in')),hs=runOpen().length;var yes=v==="I'm in",later=v.indexOf('after Wednesday')>-1;
- $('runYes').style.display=(yes&&hs)?'block':'none';$('runLater').style.display=(later||(yes&&!hs))?'block':'none';$('runFood').style.display=(yes||later)?'block':'none';
- $('nextBtn').disabled=!v||(yes&&hs&&!st.runSlots.length);
- if(st.runSent)$('runDone').style.display='block'}
-$('run_in').addEventListener('click',function(){setTimeout(runVis,0)});
-function sendRun(){var v=val($('run_in'));if(!v)return;var hs=runOpen().length,yes=v==="I'm in",label='8. Run + food',parts=[v];
- var vis=function(el){return el.offsetParent!==null};
- [].forEach.call($('s-run').querySelectorAll('[data-q]'),function(el){if(!vis(el))return;var x=val(el);if(!x)return;if(el.id!=='run_in')parts.push(el.getAttribute('data-q')+': '+x);if(x!==st.sent[el.id]){row(label,el.getAttribute('data-q'),x);st.sent[el.id]=x}});
- if(yes&&hs&&st.runSlots.length){var t=st.runSlots.join(' | ');parts.splice(1,0,'Time: '+t);if(t!==st.sent.runSlots){row(label,'Run time (Seattle)',t);st.sent.runSlots=t}}
- var sum=parts.join(' · ');if(sum!==st.sent.runSum){row(label,'Run plan (summary)',sum);st.sent.runSum=sum}
- st.runSent=1;save();
- $('runDoneH').textContent=yes?'Perfect.':(v==='Not this time'?'All good.':'Deal.');
- $('runDoneP').textContent=yes?"I'll text you where and when.":(v==='Not this time'?'Go crush Wednesday. I mean it.':'Run and food after Wednesday, to celebrate.');
- $('runDone').style.display='block';$('nextBtn').textContent='Update';$('runDone').scrollIntoView({behavior:'smooth',block:'center'})}
-runSetup();
 
 /* ---------- lights + snow ---------- */
 function lights(svg){var W=svg.getBoundingClientRect().width||400,H=46,n=Math.max(8,Math.round(W/34)),C=['#E5472D','#1F5C3A','#E3A72F','#2B6CB0'];
@@ -485,7 +406,7 @@ var _show=show;show=function(n){_show(n);allLights()};window.addEventListener('r
 
 /* ---------- start ---------- */
 // "opened" is logged only when "Let's go" is pressed (see the intro handler), so scanners that load or click around write nothing
-var start=st.screen||'intro';
+var start=st.screen||'intro';if(start==='run')start='end';if(st.resume==='run')st.resume='end';
 if(start!=='intro'&&start!=='end'&&start!=='pintro'&&start!=='practice'){st.resume=start;start='intro'}
 show(start==='practice'?'pintro':start);
 flush();
