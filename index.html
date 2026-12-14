@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hannah, let's crush Wednesday</title>
+<meta name="description" content="A little prep room for Wednesday's interview. About 15 minutes, and it saves as you go.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Interview prep">
+<meta property="og:url" content="https://yuvalsatat.github.io/crushit/">
+<meta property="og:title" content="Hannah, let's crush Wednesday">
+<meta property="og:description" content="A little prep room for your interview. About 15 minutes, and it saves as you go.">
+<meta property="og:image" content="https://yuvalsatat.github.io/crushit/og-v1.png">
+<meta property="og:image:secure_url" content="https://yuvalsatat.github.io/crushit/og-v1.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hannah, I heard you have an interview on Wednesday. Let's crush it.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yuvalsatat.github.io/crushit/og-v1.png">
+<meta name="theme-color" content="#F4EEE4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F4EEE4;--card:#FFFDF9;--ink:#1C1B20;--soft:#6B6670;--line:#E4DCCF;--hot:#E5472D;--hot2:#C83A22;--scrub:#2E6E68;--sun:#FFD54A;--r:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh}
+.wrap{max-width:560px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 20px calc(120px + env(safe-area-inset-bottom))}
+h1,h2,.serif{font-family:Fraunces,Georgia,serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:44px}h2{font-size:34px}
+em.hl{font-style:italic;font-weight:600;color:var(--hot)}
+.lead{color:var(--soft);font-size:17px;margin:10px 0 22px}
+.screen{display:none;animation:in .35s ease}
+.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:var(--paper);padding:calc(10px + env(safe-area-inset-top)) 20px 10px;margin:calc(-18px - env(safe-area-inset-top)) -20px 18px;display:none}
+.top.on{display:block}
+.top .row{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:600;color:var(--soft)}
+.top .row b{color:var(--ink)}
+.bar{height:8px;background:var(--line);border-radius:8px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--hot);border-radius:8px;transition:width .4s ease}
+.saved{font-size:12px;color:var(--scrub);opacity:0;transition:opacity .3s}
+.saved.on{opacity:1}
+/* intro */
+.hero{padding-top:18px}
+.hero h1{font-size:46px}
+.hero .big{display:block;color:var(--hot);font-size:58px;margin-top:10px}
+.note{background:var(--card);border:1.5px solid var(--ink);border-radius:var(--r);padding:20px 20px 16px;margin:26px 0 10px;box-shadow:5px 5px 0 var(--ink);font-size:16.5px}
+.note p{margin:0 0 12px}
+.sig{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;font-size:22px;margin-top:4px}
+.fine{font-size:13.5px;color:var(--soft);margin:16px 2px 0}
+.back-in{background:var(--sun);border-radius:12px;padding:12px 14px;font-weight:600;margin:0 0 16px;display:none}
+/* fields */
+.f{margin:0 0 20px}
+label.q{display:block;font-weight:700;font-size:16.5px;margin:0 0 4px}
+.hint{display:block;color:var(--soft);font-size:14px;margin:-2px 0 8px}
+input[type=text],input[type=url],input[type=time],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+input[type=time]{min-height:50px}
+textarea{min-height:96px;resize:vertical}
+textarea.sm{min-height:72px}
+input:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(229,71,45,.18)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:15.5px;font-weight:600;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:11px 16px;cursor:pointer;touch-action:manipulation;transition:all .15s}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip.wide{border-radius:14px;text-align:left;width:100%;padding:14px 16px}
+.chip.wide small{display:block;font-weight:500;opacity:.75;font-size:13.5px;margin-top:2px}
+.story{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:16px 16px 4px;margin:0 0 18px}
+.story h3{font-family:Fraunces,Georgia,serif;font-size:22px;margin:0 0 2px;font-weight:800}
+.story .n{display:inline-block;background:var(--hot);color:#fff;font:700 12px Inter;border-radius:6px;padding:2px 7px;margin-right:6px;vertical-align:3px}
+.story .f{margin-bottom:14px}
+.story label.q{font-size:14.5px}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--scrub);margin-bottom:8px}
+/* bottom nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:linear-gradient(rgba(244,238,228,0),var(--paper) 30%);padding:20px 20px calc(16px + env(safe-area-inset-bottom));display:none}
+.nav.on{display:block}
+.nav .in{max-width:560px;margin:0 auto;display:flex;gap:10px}
+.btn{font:inherit;font-weight:700;font-size:17px;border:0;border-radius:14px;padding:16px 20px;cursor:pointer;touch-action:manipulation;transition:transform .1s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn.go{flex:1;background:var(--hot);color:#fff;box-shadow:0 3px 0 var(--hot2)}
+.btn.ghost{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.block{display:block;width:100%}
+.btn[disabled]{opacity:.45}
+.link{background:none;border:0;font:inherit;font-weight:600;color:var(--soft);text-decoration:underline;padding:12px 4px;cursor:pointer}
+/* practice */
+.pbadge{display:inline-block;background:var(--scrub);color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:4px 8px}
+.qcard{background:var(--card);border:1.5px solid var(--ink);border-radius:var(--r);box-shadow:5px 5px 0 var(--ink);padding:20px;margin:16px 0 18px}
+.qcard .num{font-size:13px;color:var(--soft);font-weight:600}
+.qcard .qt{font-family:Fraunces,Georgia,serif;font-size:27px;font-weight:800;line-height:1.15;margin:6px 0 0}
+.qcard .tip{font-size:14px;color:var(--soft);margin:10px 0 0}
+.timer{display:flex;align-items:center;gap:14px;margin:0 0 14px}
+.ring{position:relative;width:74px;height:74px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .t{position:absolute;inset:0;display:grid;place-items:center;font:700 18px Inter;font-variant-numeric:tabular-nums}
+.timer .btn{padding:12px 18px;font-size:16px}
+.timer .msg{font-size:14px;color:var(--soft)}
+/* end */
+.day{margin:0 0 16px}
+.day h4{margin:0 0 8px;font-size:15px}
+.done-card{background:var(--ink);color:#fff;border-radius:var(--r);padding:22px;margin-top:18px;display:none}
+.done-card h2{color:#fff;font-size:30px}
+.done-card p{margin:10px 0 0;color:#d9d4dd}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-weight:600;font-size:14.5px;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:all .3s;z-index:9;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.count{font-size:13px;color:var(--soft);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top" id="top">
+    <div class="row"><span id="stepName"><b>Step 1 of 7</b></span><span class="saved" id="saved">Saved</span></div>
+    <div class="bar"><i id="barFill"></i></div>
+  </div>
+
+  <!-- intro -->
+  <section class="screen hero" id="s-intro">
+    <h1>Hannah, I heard you have an interview on Wednesday.<span class="big serif">Let's crush it.</span></h1>
+    <div class="note">
+      <p>So I made you a little prep room.</p>
+      <p>Tell me about the job and about you, and I'll help you get ready from every side: the stories you tell, the question you're secretly scared of, the money talk, and what you ask them back.</p>
+      <p>It takes about 15 minutes. It saves as you go, so you can stop and come back whenever. Only I see what you write here.</p>
+      <div class="sig">Yuval</div>
+    </div>
+    <p class="fine">Answer what you can, skip what you can't. "No idea yet" is a real answer.</p>
+  </section>
+
+  <!-- step 1 -->
+  <section class="screen" id="s-1">
+    <h2>The job</h2>
+    <p class="lead">First, what are we going after?</p>
+    <div class="f"><label class="q" for="job_title">Job title</label><span class="hint">Exactly how the posting says it.</span><input type="text" id="job_title" data-q="Job title" autocomplete="off"></div>
+    <div class="f"><label class="q" for="company">Company</label><span class="hint">The hospital, surgery center or group.</span><input type="text" id="company" data-q="Company" autocomplete="off"></div>
+    <div class="f"><label class="q" for="department">Department</label><span class="hint">Unit, specialty, team, whatever they call it.</span><input type="text" id="department" data-q="Department" autocomplete="off"></div>
+    <div class="f"><label class="q" for="posting_link">Link to the posting <span style="font-weight:500;color:var(--soft)">(optional)</span></label><span class="hint">Paste it if you have it. I'll read it so you don't have to explain.</span><input type="url" id="posting_link" data-q="Posting link" inputmode="url" autocomplete="off" placeholder="https://"></div>
+  </section>
+
+  <!-- step 2 -->
+  <section class="screen" id="s-2">
+    <h2>The interview</h2>
+    <p class="lead">When, how, and who's across the table.</p>
+    <div class="f"><label class="q" for="int_time">What time on Wednesday?</label><span class="hint">Your clock, wherever you'll be when it happens.</span><input type="time" id="int_time" data-q="Interview time (her clock)"></div>
+    <div class="f"><label class="q">What kind of interview?</label><span class="hint">Pick all that apply.</span>
+      <div class="chips" data-multi id="int_format" data-q="Interview format"><button class="chip" type="button">Phone</button><button class="chip" type="button">Video</button><button class="chip" type="button">In person</button><button class="chip" type="button">Panel</button><button class="chip" type="button">Not sure yet</button></div></div>
+    <div class="f"><label class="q" for="interviewers">Who's interviewing you?</label><span class="hint">Names, titles, anything you know. "No clue" works too.</span><textarea class="sm" id="interviewers" data-q="Who interviews her"></textarea></div>
+    <div class="f"><label class="q">Which round is this?</label>
+      <div class="chips" id="int_round" data-q="Round"><button class="chip" type="button">First</button><button class="chip" type="button">Second</button><button class="chip" type="button">Final</button><button class="chip" type="button">Not sure</button></div></div>
+  </section>
+
+  <!-- step 3 -->
+  <section class="screen" id="s-3">
+    <h2>You</h2>
+    <p class="lead">The stuff they'll want to hear about. Bullet thoughts are fine.</p>
+    <div class="f"><label class="q" for="cur_role">What do you do right now?</label><span class="hint">Your current role.</span><input type="text" id="cur_role" data-q="Current role" autocomplete="off"></div>
+    <div class="f"><label class="q" for="years">How long have you been doing it?</label><input type="text" id="years" data-q="Years in the role" autocomplete="off"></div>
+    <div class="f"><label class="q" for="certs">Licenses and certifications</label><span class="hint">Everything you've got, even the ones that feel obvious.</span><textarea class="sm" id="certs" data-q="Certifications"></textarea></div>
+    <div class="f"><label class="q" for="proud">What work are you proudest of?</label><span class="hint">A case, a skill, a thing people come to you for.</span><textarea id="proud" data-q="Proudest work"></textarea></div>
+    <div class="f"><label class="q" for="why_dallas">Why Dallas?</label><textarea class="sm" id="why_dallas" data-q="Why Dallas"></textarea></div>
+    <div class="f"><label class="q" for="why_now">Why now?</label><span class="hint">They'll ask. Let's have a good answer ready.</span><textarea class="sm" id="why_now" data-q="Why now"></textarea></div>
+  </section>
+
+  <!-- step 4 -->
+  <section class="screen" id="s-4">
+    <h2>Your stories</h2>
+    <p class="lead">Interviewers remember stories, not adjectives. Give me three real moments. Short is perfect, we'll polish them together.</p>
+    <div class="story"><h3><span class="n">1</span>A hard case</h3><span class="hint">A day or a case that really tested you.</span>
+      <div class="f"><label class="q" for="s1_sit">What was going on?</label><textarea class="sm" id="s1_sit" data-q="Story 1 (hard case): situation"></textarea></div>
+      <div class="f"><label class="q" for="s1_act">What did you do?</label><textarea class="sm" id="s1_act" data-q="Story 1 (hard case): action"></textarea></div>
+      <div class="f"><label class="q" for="s1_res">How did it end?</label><textarea class="sm" id="s1_res" data-q="Story 1 (hard case): result"></textarea></div></div>
+    <div class="story"><h3><span class="n">2</span>A conflict with a colleague</h3><span class="hint">A surgeon, a coworker, a manager. Keep it fair to them.</span>
+      <div class="f"><label class="q" for="s2_sit">What was going on?</label><textarea class="sm" id="s2_sit" data-q="Story 2 (conflict): situation"></textarea></div>
+      <div class="f"><label class="q" for="s2_act">What did you do?</label><textarea class="sm" id="s2_act" data-q="Story 2 (conflict): action"></textarea></div>
+      <div class="f"><label class="q" for="s2_res">How did it end?</label><textarea class="sm" id="s2_res" data-q="Story 2 (conflict): result"></textarea></div></div>
+    <div class="story"><h3><span class="n">3</span>A time you led, or caught a mistake</h3><span class="hint">Stepping up, speaking up, saving the day quietly.</span>
+      <div class="f"><label class="q" for="s3_sit">What was going on?</label><textarea class="sm" id="s3_sit" data-q="Story 3 (led / caught a mistake): situation"></textarea></div>
+      <div class="f"><label class="q" for="s3_act">What did you do?</label><textarea class="sm" id="s3_act" data-q="Story 3 (led / caught a mistake): action"></textarea></div>
+      <div class="f"><label class="q" for="s3_res">How did it end?</label><textarea class="sm" id="s3_res" data-q="Story 3 (led / caught a mistake): result"></textarea></div></div>
+  </section>
+
+  <!-- step 5 -->
+  <section class="screen" id="s-5">
+    <h2>Nerves</h2>
+    <p class="lead">Everyone has the one question. Naming it is half the work, then we build an answer you actually like.</p>
+    <div class="f"><label class="q" for="dread_q">The question you dread most</label><textarea class="sm" id="dread_q" data-q="Question she dreads most"></textarea></div>
+    <div class="f"><label class="q" for="worry">What are you worried they'll ask about?</label><textarea class="sm" id="worry" data-q="Worried they will ask"></textarea></div>
+    <div class="f"><label class="q" for="weak">Your weak spot</label><span class="hint">The honest one. This stays between us.</span><textarea class="sm" id="weak" data-q="Weak spot"></textarea></div>
+  </section>
+
+  <!-- step 6 -->
+  <section class="screen" id="s-6">
+    <h2>The practical stuff</h2>
+    <p class="lead">Money, dates, the move, and what you want to ask them.</p>
+    <div class="f"><label class="q" for="salary">Salary range you're hoping for</label><span class="hint">Hourly or yearly, whatever you think in.</span><input type="text" id="salary" data-q="Salary range hoped for" autocomplete="off"></div>
+    <div class="f"><label class="q" for="start">When could you start?</label><input type="text" id="start" data-q="Start date" autocomplete="off"></div>
+    <div class="f"><label class="q">The move to Dallas</label>
+      <div class="chips" id="reloc" data-q="Relocation"><button class="chip" type="button">I've got it handled</button><button class="chip" type="button">I'd want their help with it</button><button class="chip" type="button">Haven't figured it out yet</button></div></div>
+    <div class="f"><label class="q" for="reloc_note">Anything about the move?</label><span class="hint">Timing, housing, things you'd want them to cover.</span><textarea class="sm" id="reloc_note" data-q="Relocation notes"></textarea></div>
+    <div class="f"><label class="q" for="ask_them">Questions you want to ask them</label><span class="hint">Even half formed ones. We'll sharpen them.</span><textarea id="ask_them" data-q="Questions she wants to ask them"></textarea></div>
+  </section>
+
+  <!-- step 7 -->
+  <section class="screen" id="s-7">
+    <h2>How can I help?</h2>
+    <p class="lead">Pick as many as you want.</p>
+    <div class="chips" data-multi id="help" data-q="How she wants help" style="flex-direction:column">
+      <button class="chip wide" type="button">A live mock interview on a call<small>Me asking, you answering, until it feels easy.</small></button>
+      <button class="chip wide" type="button">A practice round right here<small>Common questions, two minutes each.</small></button>
+      <button class="chip wide" type="button">A one page prep sheet made for you<small>Your stories, your answers, your questions, all on one page.</small></button>
+      <button class="chip wide" type="button">Help with my answers<small>We make them shorter, sharper, more you.</small></button>
+      <button class="chip wide" type="button">Help with questions to ask them<small>The ones that make interviewers sit up.</small></button>
+    </div>
+    <div class="f" style="margin-top:20px"><label class="q" for="anything">Anything else on your mind?</label><textarea class="sm" id="anything" data-q="Anything else"></textarea></div>
+  </section>
+
+  <!-- practice intro -->
+  <section class="screen" id="s-pintro">
+    <span class="pbadge">Practice</span>
+    <h2 style="margin-top:12px">Warm-up round</h2>
+    <p class="lead">Questions that come up a lot in surgery center and OR interviews, one at a time. Two minutes each. Say it out loud, then type the short version so we can work on it.</p>
+    <div class="note" style="box-shadow:none;border-style:dashed">
+      <p style="margin:0"><b>Heads up:</b> this is practice, not the company's list. Nobody knows exactly what they'll ask. If you can answer these, you can handle whatever they throw at you.</p>
+    </div>
+    <button class="btn go block" id="pStart" type="button" style="margin-top:20px">Start practice</button>
+    <button class="link block" id="pSkip" type="button" style="display:block;margin:6px auto 0">Skip for now</button>
+  </section>
+
+  <!-- practice -->
+  <section class="screen" id="s-practice">
+    <span class="pbadge">Practice</span>
+    <div class="qcard"><div class="num" id="pNum">Question 1 of 12</div><div class="qt" id="pQ"></div><div class="tip" id="pTip"></div></div>
+    <div class="timer">
+      <div class="ring"><svg width="74" height="74"><circle cx="37" cy="37" r="32" fill="none" stroke="#E4DCCF" stroke-width="7"/><circle id="ringArc" cx="37" cy="37" r="32" fill="none" stroke="#E5472D" stroke-width="7" stroke-linecap="round" stroke-dasharray="201.06" stroke-dashoffset="0"/></svg><div class="t" id="pT">2:00</div></div>
+      <div><button class="btn dark" id="pGo" type="button">Start timer</button><div class="msg" id="pMsg">Out loud first. Then type it.</div></div>
+    </div>
+    <div class="f"><label class="q" for="pA">Your answer</label><span class="hint">The short version is perfect.</span><textarea id="pA" style="min-height:130px"></textarea></div>
+    <button class="link" id="pDone" type="button" style="display:block;margin:0 auto">I'm done practicing for now</button>
+  </section>
+
+  <!-- end -->
+  <section class="screen" id="s-end">
+    <h2>That's everything.<br><em class="hl">Thank you.</em></h2>
+    <p class="lead">Now the fun part: a mock interview on a call before Wednesday. I ask, you answer, until it feels easy. Pick 2 or 3 times that work for you.</p>
+    <div class="tag">Seattle time</div>
+    <div id="slots"></div>
+    <div class="f"><label class="q" for="slot_other">None of these work?</label><span class="hint">Tell me a time that does.</span><input type="text" id="slot_other" autocomplete="off"></div>
+    <div class="count" id="slotCount">Pick 2 or 3.</div>
+    <div class="done-card" id="doneCard"><h2>Got it.</h2><p>I'll lock in one of those and text you. Wednesday is going to go great.</p><p style="color:#fff;font-family:Fraunces,Georgia,serif;font-style:italic;font-size:20px;margin-top:14px">Yuval</p></div>
+    <button class="link" id="practiceAgain" type="button" style="display:block;margin:18px auto 0">Practice a few more questions</button>
+  </section>
+</div>
+
+<div class="nav" id="nav"><div class="in">
+  <button class="btn ghost" id="backBtn" type="button">Back</button>
+  <button class="btn go" id="nextBtn" type="button">Next</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+var ENDPOINT='https://script.google.com/macros/s/AKfycbzfW1DBYcYoyK1CNTUcsCU3_uKsySmDEIXLmch3KbRyHyTSEdLKSQONEMlEdEhynYpC/exec';
+var TEST=/[?&]test=1/.test(location.search);
+var KEY='crushit_v1', QKEY='crushit_q_v1';
+var STEPS=['The job','The interview','You','Your stories','Nerves','The practical stuff','How can I help'];
+var $=function(id){return document.getElementById(id)};
+var st=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+if(!st.sid){st.sid=Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-4);st.v={};st.sent={};st.screen='intro';st.p={i:0,done:{}};st.slots=[];save()}
+st.v=st.v||{};st.sent=st.sent||{};st.p=st.p||{i:0,done:{}};st.slots=st.slots||[];
+
+/* ---------- sending: one row per answer, queued so nothing is lost ---------- */
+function dev(){var u=navigator.userAgent;var app=/Instagram/i.test(u)?'Instagram app':/FBAN|FBAV/i.test(u)?'Facebook app':/CriOS|Chrome/i.test(u)?'Chrome':/Safari/i.test(u)?'Safari':'Browser';var os=/iPhone|iPad/i.test(u)?'iPhone':/Android/i.test(u)?'Android':/Mac/i.test(u)?'Mac':'Other';return os+' · '+app}
+function q(){try{return JSON.parse(localStorage.getItem(QKEY))||[]}catch(e){return []}}
+function setQ(a){try{localStorage.setItem(QKEY,JSON.stringify(a))}catch(e){}}
+function row(step,question,answer){var r={id:st.sid+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6),ts:Date.now(),sid:st.sid,step:step,q:question,a:String(answer==null?'':answer),device:dev(),test:TEST?1:0};var a=q();a.push(r);setQ(a);flush()}
+var flushing=false;
+function flush(){if(flushing||ENDPOINT.indexOf('__')===0)return;var a=q();if(!a.length)return;flushing=true;var r=a[0];
+  fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(r),keepalive:true})
+  .then(function(){var b=q().filter(function(x){return x.id!==r.id});setQ(b);flushing=false;if(b.length)setTimeout(flush,150)})
+  .catch(function(){flushing=false;setTimeout(flush,5000)})}
+window.addEventListener('online',flush);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')flush()});
+setInterval(flush,15000);
+window.CRUSH={queue:q,flush:flush,state:function(){return st}};
+
+/* ---------- fields ---------- */
+function val(el){if(el.classList.contains('chips')){return [].slice.call(el.querySelectorAll('.chip[aria-pressed=true]')).map(function(b){return b.childNodes[0].textContent.trim()}).join(', ')}return el.value.trim()}
+var flashT;
+function flashSaved(){var s=$('saved');s.classList.add('on');clearTimeout(flashT);flashT=setTimeout(function(){s.classList.remove('on')},1200)}
+document.querySelectorAll('input[data-q],textarea[data-q]').forEach(function(el){if(st.v[el.id]!=null)el.value=st.v[el.id];el.addEventListener('input',function(){st.v[el.id]=el.value;save();flashSaved()})});
+document.querySelectorAll('.chips[data-q]').forEach(function(g){var multi=g.hasAttribute('data-multi');var cur=(st.v[g.id]||'').split(', ');
+  g.querySelectorAll('.chip').forEach(function(b){var name=b.childNodes[0].textContent.trim();b.setAttribute('aria-pressed',cur.indexOf(name)>-1?'true':'false');
+    b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')==='true';if(!multi)g.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed',on?'false':'true');st.v[g.id]=val(g);save();flashSaved()})})});
+function sendStep(n){var sec=$('s-'+n);var label=n+'. '+STEPS[n-1];
+  sec.querySelectorAll('[data-q]').forEach(function(el){var v=val(el);if(v&&v!==st.sent[el.id]){row(label,el.getAttribute('data-q'),v);st.sent[el.id]=v}});save()}
+
+/* ---------- navigation ---------- */
+var order=['intro','1','2','3','4','5','6','7','pintro','practice','end'];
+function show(name){st.screen=name;save();
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on')});$('s-'+name).classList.add('on');
+  var n=parseInt(name,10);var isStep=!isNaN(n);
+  $('top').classList.toggle('on',isStep||name==='practice');
+  if(isStep){$('stepName').innerHTML='<b>Step '+n+' of 7</b> · '+STEPS[n-1];$('barFill').style.width=(n/7*100)+'%'}
+  if(name==='practice'){$('stepName').innerHTML='<b>Practice</b> · not the company\'s questions';$('barFill').style.width='100%'}
+  var nav=$('nav');nav.classList.toggle('on',name!=='pintro');
+  $('backBtn').style.display=(name==='intro'||name==='end')?'none':'';
+  var nx=$('nextBtn');nx.disabled=false;
+  if(name==='intro')nx.textContent=(st.started?'Pick up where you left off':"Let's go");
+  else if(name==='7')nx.textContent='Finish';
+  else if(name==='practice')nx.textContent='Save & next';
+  else if(name==='end'){nx.textContent=st.slotsSent?'Update my times':'Send my times';updateSlots()}
+  else nx.textContent='Next';
+  if(name==='practice')renderQ();
+  window.scrollTo(0,0)}
+$('nextBtn').addEventListener('click',function(){var s=st.screen;var n=parseInt(s,10);
+  if(s==='intro'){if(!st.started){st.started=1;save();row('0. Opened','Started the prep','yes')}show(st.resume&&st.resume!=='intro'?st.resume:'1');return}
+  if(!isNaN(n)){sendStep(n);if(n<7){show(String(n+1))}else{toast('Saved. Thank you!');show('pintro')}return}
+  if(s==='practice'){savePractice(true);return}
+  if(s==='end'){sendSlots();return}});
+$('backBtn').addEventListener('click',function(){var s=st.screen;var n=parseInt(s,10);
+  if(!isNaN(n)){sendStep(n);show(n===1?'intro':String(n-1));return}
+  if(s==='practice'){stopTimer();show('pintro');return}});
+$('pStart').addEventListener('click',function(){show('practice')});
+$('pSkip').addEventListener('click',function(){row('Practice','Practice round','skipped for now');show('end')});
+$('pDone').addEventListener('click',function(){var t=$('pA').value.trim();if(t){var it=Q()[st.p.i];row('Practice',it.q,t+' [time used '+(T-left)+'s]');st.p.i++;save()}stopTimer();show('end')});
+$('practiceAgain').addEventListener('click',function(){show('practice')});
+function toast(t){var el=$('toast');el.textContent=t;el.classList.add('on');setTimeout(function(){el.classList.remove('on')},1800)}
+window.addEventListener('pagehide',function(){var n=parseInt(st.screen,10);if(!isNaN(n))sendStep(n)});
+setInterval(function(){if(!isNaN(parseInt(st.screen,10)))st.resume=st.screen;save()},2000);
+
+/* ---------- practice ---------- */
+function Q(){var co=(st.v.company||'').trim();var a=[
+ {q:'Tell me about yourself.',t:'Two minutes, not your whole life. Where you are now, what you\'re great at, why this job is the next step.'},
+ {q:co?'Why do you want to work at '+co+'?':'Why do you want this job?',t:'Something specific about them, then something specific about you.'},
+ {q:'Why Dallas, and why now?',t:'Keep it forward looking. What you\'re moving toward, not away from.'},
+ {q:'Walk me through how you get ready for a case.',t:'Show them how organized you are. Small details win here.'},
+ {q:'Tell me about a time you spoke up about patient safety.',t:'Your story 3 might fit. What you saw, what you said, what changed.'},
+ {q:'Tell me about a disagreement with a surgeon or a coworker. How did you handle it?',t:'Your story 2. Stay fair to the other person. The point is how you handled it.'},
+ {q:'The schedule falls apart and cases are running late. What do you do?',t:'Calm, priorities, communication. Give a real example if you have one.'},
+ {q:'Tell me about a mistake you made and what you learned from it.',t:'A real one, owned fully, and what you do differently now.'},
+ {q:'How do you help a patient who is scared right before surgery?',t:'This is where your warmth shows. Be specific.'},
+ {q:'What\'s your biggest weakness?',t:'Your weak spot from step 5, plus what you\'re already doing about it.'},
+ {q:'Where do you see yourself in three to five years?',t:'Growth inside their world. Ambitious, but not out the door.'},
+ {q:'Do you have any questions for us?',t:'Never say no. Use one or two from your list in step 6.'}];
+ var d=(st.v.dread_q||'').trim();if(d)a.push({q:d,t:'The one you said you dread. Let\'s take the sting out of it.',mine:1});return a}
+var T=120,left=T,iv=null;
+function renderQ(){var a=Q();if(st.p.i>=a.length)st.p.i=0;var it=a[st.p.i];
+ $('pNum').textContent=(it.mine?'Your question':'Question '+(st.p.i+1)+' of '+a.length);$('pQ').textContent=it.q;$('pTip').textContent=it.t;
+ $('pA').value=(st.p.ans||{})[st.p.i]||'';stopTimer();left=T;drawT();$('pGo').textContent='Start timer';$('pMsg').textContent='Out loud first. Then type it.'}
+$('pA').addEventListener('input',function(){st.p.ans=st.p.ans||{};st.p.ans[st.p.i]=$('pA').value;save();flashSaved()});
+function drawT(){var m=Math.floor(left/60),s=left%60;$('pT').textContent=m+':'+(s<10?'0':'')+s;$('ringArc').setAttribute('stroke-dashoffset',String(201.06*(1-left/T)))}
+function stopTimer(){if(iv){clearInterval(iv);iv=null}}
+$('pGo').addEventListener('click',function(){if(iv){stopTimer();$('pGo').textContent='Resume';return}
+ if(left<=0){left=T}$('pGo').textContent='Pause';$('pMsg').textContent='Go. You know this.';
+ iv=setInterval(function(){left--;drawT();if(left===30)$('pMsg').textContent='30 seconds. Start landing it.';if(left<=0){stopTimer();$('pGo').textContent='Again';$('pMsg').textContent='Time. One sentence to wrap it up.'}},1000)});
+function savePractice(next){var a=Q();var it=a[st.p.i];var txt=$('pA').value.trim();
+ if(txt){row('Practice',it.q,txt+' [time used '+(T-left)+'s]');st.p.done[st.p.i]=1;save()}
+ stopTimer();
+ if(st.p.i>=a.length-1){st.p.i=0;save();toast('Practice round done');show('end');return}
+ st.p.i++;save();renderQ();window.scrollTo(0,0)}
+
+/* ---------- mock interview times (Seattle) ---------- */
+var DAYS=[{d:'Mon, Dec 14',y:14,h:[17,18,19,20,21]},{d:'Tue, Dec 15',y:15,h:[8,10,12,15,17,18,19,20,21]},{d:'Wed, Dec 16 · quick warm-up before the big one',y:16,h:[7,8]}];
+function fmt(h){return (h%12||12)+(h<12?' AM':' PM')}
+function slotTime(y,h){return Date.UTC(2026,11,y,h+8,0)} // PST = UTC-8
+function buildSlots(){var box=$('slots');box.innerHTML='';var now=Date.now();
+ DAYS.forEach(function(D){var hs=D.h.filter(function(h){return slotTime(D.y,h)>now+30*60000});if(!hs.length)return;
+  var w=document.createElement('div');w.className='day';w.innerHTML='<h4>'+D.d+'</h4>';var c=document.createElement('div');c.className='chips';
+  hs.forEach(function(h){var label=D.d.split(' ·')[0]+', '+fmt(h);var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=fmt(h);b.setAttribute('aria-pressed',st.slots.indexOf(label)>-1?'true':'false');
+   b.addEventListener('click',function(){var i=st.slots.indexOf(label);if(i>-1){st.slots.splice(i,1);b.setAttribute('aria-pressed','false')}else{if(st.slots.length>=3){toast('Three is plenty');return}st.slots.push(label);b.setAttribute('aria-pressed','true')}save();updateSlots()});c.appendChild(b)});
+  w.appendChild(c);box.appendChild(w)});
+ if(!box.children.length)box.innerHTML='<p class="lead">Wednesday is basically here. Tell me below when works and I\'ll make it happen.</p>'}
+$('slot_other').addEventListener('input',function(){st.v.slot_other=$('slot_other').value;save();updateSlots()});
+if(st.v.slot_other)$('slot_other').value=st.v.slot_other;
+function updateSlots(){var n=st.slots.length,o=($('slot_other').value||'').trim();
+ $('slotCount').textContent=n?(n+' picked'+(n<2&&!o?'. One more?':'. ')):'Pick 2 or 3.';
+ $('nextBtn').disabled=!(n>=1||o)}
+function sendSlots(){var n=st.slots.length,o=($('slot_other').value||'').trim();if(!n&&!o)return;
+ if(n<2&&!o){toast('Pick at least 2, or tell me a time');return}
+ var v=st.slots.join(' | ')+(o?(n?' | ':'')+'Other: '+o:'');
+ if(v!==st.sent.slots){row('Mock interview call','Times that work for her (Seattle time)',v);st.sent.slots=v}
+ st.slotsSent=1;save();$('doneCard').style.display='block';$('nextBtn').textContent='Update my times';$('doneCard').scrollIntoView({behavior:'smooth',block:'center'})}
+buildSlots();
+if(st.slotsSent)$('doneCard').style.display='block';
+
+/* ---------- start ---------- */
+if(!st.opened){st.opened=1;save();row('0. Opened','Opened the page',document.referrer?'from '+document.referrer.split('/')[2]:'yes')}
+var start=st.screen||'intro';
+if(start!=='intro'&&start!=='end'&&start!=='pintro'&&start!=='practice'){st.resume=start;start='intro'}
+show(start==='practice'?'pintro':start);
+flush();
+})();
+</script>
+</body>
+</html>
