@@ -20,6 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://yuvalsatat.github.io/crushit/og-v1.png">
 <meta name="theme-color" content="#F4EEE4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23E5472D%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2219%22 font-family=%22Georgia%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22%3EH%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -48,7 +49,7 @@ em.hl{font-style:italic;font-weight:600;color:var(--hot)}
 /* intro */
 .hero{padding-top:18px}
 .hero h1{font-size:46px}
-.hero .big{display:block;color:var(--hot);font-size:58px;margin-top:10px}
+.hero .big{display:block;color:var(--hot);font-size:52px;margin-top:12px}
 .note{background:var(--card);border:1.5px solid var(--ink);border-radius:var(--r);padding:20px 20px 16px;margin:26px 0 10px;box-shadow:5px 5px 0 var(--ink);font-size:16.5px}
 .note p{margin:0 0 12px}
 .sig{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;font-size:22px;margin-top:4px}
@@ -125,6 +126,7 @@ input:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(229
       <p>It takes about 15 minutes. It saves as you go, so you can stop and come back whenever. Only I see what you write here.</p>
       <div class="sig">Yuval</div>
     </div>
+    <button class="btn go block" id="introGo" type="button" style="margin-top:22px">Let's go</button>
     <p class="fine">Answer what you can, skip what you can't. "No idea yet" is a real answer.</p>
   </section>
 
@@ -276,11 +278,13 @@ function dev(){var u=navigator.userAgent;var app=/Instagram/i.test(u)?'Instagram
 function q(){try{return JSON.parse(localStorage.getItem(QKEY))||[]}catch(e){return []}}
 function setQ(a){try{localStorage.setItem(QKEY,JSON.stringify(a))}catch(e){}}
 function row(step,question,answer){var r={id:st.sid+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6),ts:Date.now(),sid:st.sid,step:step,q:question,a:String(answer==null?'':answer),device:dev(),test:TEST?1:0};var a=q();a.push(r);setQ(a);flush()}
-var flushing=false;
-function flush(){if(flushing||ENDPOINT.indexOf('__')===0)return;var a=q();if(!a.length)return;flushing=true;var r=a[0];
-  fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(r),keepalive:true})
-  .then(function(){var b=q().filter(function(x){return x.id!==r.id});setQ(b);flushing=false;if(b.length)setTimeout(flush,150)})
-  .catch(function(){flushing=false;setTimeout(flush,5000)})}
+var inflight={};
+function post(r){return fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(r),keepalive:true})}
+function flush(){if(ENDPOINT.indexOf('__')===0)return;var a=q().filter(function(x){return !inflight[x.id]});
+  a.slice(0,Math.max(0,4-Object.keys(inflight).length)).forEach(function(r){inflight[r.id]=1;
+    post(r).then(function(){setQ(q().filter(function(x){return x.id!==r.id}));delete inflight[r.id];flush()})
+    .catch(function(){delete inflight[r.id];setTimeout(flush,5000)})})}
+function beaconAll(){if(!navigator.sendBeacon)return;q().forEach(function(r){try{navigator.sendBeacon(ENDPOINT,new Blob([JSON.stringify(r)],{type:'text/plain;charset=utf-8'}))}catch(e){}})}
 window.addEventListener('online',flush);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')flush()});
 setInterval(flush,15000);
@@ -305,7 +309,7 @@ function show(name){st.screen=name;save();
   $('top').classList.toggle('on',isStep||name==='practice');
   if(isStep){$('stepName').innerHTML='<b>Step '+n+' of 7</b> · '+STEPS[n-1];$('barFill').style.width=(n/7*100)+'%'}
   if(name==='practice'){$('stepName').innerHTML='<b>Practice</b> · not the company\'s questions';$('barFill').style.width='100%'}
-  var nav=$('nav');nav.classList.toggle('on',name!=='pintro');
+  var nav=$('nav');nav.classList.toggle('on',name!=='pintro'&&name!=='intro');$('introGo').textContent=(st.started?'Pick up where you left off':"Let's go");
   $('backBtn').style.display=(name==='intro'||name==='end')?'none':'';
   var nx=$('nextBtn');nx.disabled=false;
   if(name==='intro')nx.textContent=(st.started?'Pick up where you left off':"Let's go");
@@ -323,12 +327,14 @@ $('nextBtn').addEventListener('click',function(){var s=st.screen;var n=parseInt(
 $('backBtn').addEventListener('click',function(){var s=st.screen;var n=parseInt(s,10);
   if(!isNaN(n)){sendStep(n);show(n===1?'intro':String(n-1));return}
   if(s==='practice'){stopTimer();show('pintro');return}});
+$('introGo').addEventListener('click',function(){st.screen='intro';$('nextBtn').click()});
 $('pStart').addEventListener('click',function(){show('practice')});
 $('pSkip').addEventListener('click',function(){row('Practice','Practice round','skipped for now');show('end')});
 $('pDone').addEventListener('click',function(){var t=$('pA').value.trim();if(t){var it=Q()[st.p.i];row('Practice',it.q,t+' [time used '+(T-left)+'s]');st.p.i++;save()}stopTimer();show('end')});
 $('practiceAgain').addEventListener('click',function(){show('practice')});
 function toast(t){var el=$('toast');el.textContent=t;el.classList.add('on');setTimeout(function(){el.classList.remove('on')},1800)}
-window.addEventListener('pagehide',function(){var n=parseInt(st.screen,10);if(!isNaN(n))sendStep(n)});
+window.addEventListener('pagehide',function(){var n=parseInt(st.screen,10);if(!isNaN(n))sendStep(n);beaconAll()});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){var n=parseInt(st.screen,10);if(!isNaN(n))sendStep(n);beaconAll()}});
 setInterval(function(){if(!isNaN(parseInt(st.screen,10)))st.resume=st.screen;save()},2000);
 
 /* ---------- practice ---------- */
