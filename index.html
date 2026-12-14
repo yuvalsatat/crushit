@@ -378,18 +378,18 @@ setInterval(function(){if(!isNaN(parseInt(st.screen,10)))st.resume=st.screen;sav
 
 /* ---------- practice ---------- */
 function isSales(){return /sales|account|territory|business development|\brep\b/i.test((st.v.job_title||'')+' '+(st.v.department||''))}
-function salesQ(){var co=(st.v.company||'').trim();var a=[
+function salesQ(){var co=(st.v.company||'').trim(),cur=(st.v.cur_role||'').trim(),job=(st.v.job_title||'').trim(),inSales=/sales|account|territory|\brep\b|associate/i.test(cur);var a=[
  {q:'Tell me about yourself.',t:'Two minutes. Where you are now, what you are great at, and why sales at this company is the obvious next step.'},
  {q:co?'Why '+co+'?':'Why this company?',t:'Something specific about their products and how they win, then why you fit that.'},
- {q:'Why sales, and why now?',t:'Your time in the OR is your edge: you have seen these tools used on real patients, by real surgeons.'},
+ inSales?{q:'You are '+(/^[aeiou]/i.test(cur)?'an ':'a ')+cur+' now. Why are you ready to be '+(job?(/^[aeiou]/i.test(job)?'an ':'a ')+job:'the next level')+'?',t:'Lead with results: the accounts you won, the numbers, the recognition. Then what you will do with a bigger territory.'}:{q:'Why sales, and why now?',t:'Your time in the OR is your edge: you have seen these tools used on real patients, by real surgeons.'},
  {q:'Why Dallas?',t:'Forward looking. What you are moving toward.'},
  {q:'Sell me something. Anything in the room.',t:'Ask a few questions first, find what they need, then pitch only that. Close by asking for the next step.'},
- {q:'A surgeon loves a competitor\'s product. How do you get them to try ours?',t:'Respect the loyalty, find the one problem their current tool has, offer a low-risk trial in a real case.'},
+ {q:'A surgeon loves a competitor\'s product. How do you get them to try ours?',t:'If you have converted a competitive account before, tell that exact story. Respect the loyalty, find the one problem their tool has, get a trial in a real case.'},
  {q:'Tell me about a time you changed someone\'s mind after they said no.',t:'Your story 2 or 3 might fit. What you heard, what you did, what changed.'},
  {q:'How do you handle rejection?',t:'Short and honest. What you tell yourself, what you do next, a real example.'},
  {q:'How would you spend your first 90 days in this territory?',t:'Learn the products cold, meet the OR managers and surgeons, map who decides, find the quick wins.'},
  {q:'Tell me about a goal you set and hit. How did you track it?',t:'A number, a deadline, what you did every week to get there.'},
- {q:'You are the rep in the OR. How do you earn the staff\'s trust?',t:'You have watched reps from the other side. Say what good ones do and what annoying ones do.'},
+ {q:'You are the rep in the OR. How do you earn the staff\'s trust?',t:inSales?'You do this every week. Give one real example of winning over an OR team.':'You have watched reps from the other side. Say what good ones do and what annoying ones do.'},
  {q:'What\'s your biggest weakness?',t:'Your weak spot from step 5, plus what you are already doing about it.'},
  {q:'Do you have any questions for us?',t:'Never say no. Use one or two from your list in step 6.'}];
  var d=(st.v.dread_q||'').trim();if(d)a.push({q:d,t:'The one you said you dread. Let\'s take the sting out of it.',mine:1});return a}
@@ -448,7 +448,7 @@ if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname
 if(auto&&auto.screen&&$('s-'+auto.screen)){show(auto.screen);if(auto.screen==='practice'){st.p.i=auto.pi||st.p.i;renderQ()}setTimeout(function(){window.scrollTo(0,auto.y||0)},50)}else show('intro');
 
 /* ---------- live updates: a new version reaches an open page without a refresh ---------- */
-var BUILD='b1797290464',pending=null;
+var BUILD='b1797290547',pending=null;
 function busy(){var a=document.activeElement;return (a&&(a.tagName==='TEXTAREA'||a.tagName==='INPUT'))||!!iv}
 function apply(){if(!pending)return;if(busy()){setTimeout(apply,4000);return}var n=parseInt(st.screen,10);if(!isNaN(n))sendStep(n);
  try{sessionStorage.setItem('crush_auto',JSON.stringify({screen:st.screen,y:window.scrollY,pi:st.p.i}))}catch(e){}
