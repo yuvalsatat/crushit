@@ -243,7 +243,7 @@ input:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(229
   <section class="screen" id="s-pintro">
     <span class="pbadge">Practice</span>
     <h2 style="margin-top:12px">Warm-up round</h2>
-    <p class="lead">Questions that come up a lot in surgery center and OR interviews, one at a time. Two minutes each. Grab a hot chocolate, say it out loud, then type the short version so we can work on it.</p>
+    <p class="lead"><span id="pKind">Questions that come up a lot in surgery center and OR interviews</span>, one at a time. Two minutes each. Grab a hot chocolate, say it out loud, then type the short version so we can work on it.</p>
     <div class="note" style="box-shadow:none;border-style:dashed">
       <p style="margin:0"><b>Heads up:</b> this is practice, not the company's list. Nobody knows exactly what they'll ask. If you can answer these, you can handle whatever they throw at you.</p>
     </div>
@@ -351,6 +351,7 @@ function show(name){st.screen=name;save();
   else if(name==='practice')nx.textContent='Save & next';
     else nx.textContent='Next';
   if(name==='practice')renderQ();
+  if(name==='pintro')pKind();
   window.scrollTo(0,0)}
 $('nextBtn').addEventListener('click',function(){var s=st.screen;var n=parseInt(s,10);
   if(s==='intro'){if(!st.started){st.started=1;save();row('0. Opened','Opened the page','pressed Let\'s go'+(document.referrer?' · from '+document.referrer.split('/')[2]:''))}show(st.resume&&st.resume!=='intro'?st.resume:'1');return}
@@ -363,6 +364,7 @@ $('backBtn').addEventListener('click',function(){var s=st.screen;var n=parseInt(
 $('introGo').addEventListener('click',function(){st.screen='intro';$('nextBtn').click()});
 $('introAgain').addEventListener('click',function(){show('1')});
 $('pStart').addEventListener('click',function(){show('practice')});
+function pKind(){$('pKind').textContent=isSales()?'Questions that come up a lot in medical sales interviews':'Questions that come up a lot in surgery center and OR interviews'}
 $('pSkip').addEventListener('click',function(){row('Practice','Practice round','skipped for now');show('end')});
 $('pDone').addEventListener('click',function(){var t=$('pA').value.trim();if(t){var it=Q()[st.p.i];row('Practice',it.q,t+' [time used '+(T-left)+'s]');st.p.i++;save()}stopTimer();show('end')});
 $('practiceAgain').addEventListener('click',function(){show('practice')});
@@ -375,7 +377,23 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 setInterval(function(){if(!isNaN(parseInt(st.screen,10)))st.resume=st.screen;save()},2000);
 
 /* ---------- practice ---------- */
-function Q(){var co=(st.v.company||'').trim();var a=[
+function isSales(){return /sales|account|territory|business development|\brep\b/i.test((st.v.job_title||'')+' '+(st.v.department||''))}
+function salesQ(){var co=(st.v.company||'').trim();var a=[
+ {q:'Tell me about yourself.',t:'Two minutes. Where you are now, what you are great at, and why sales at this company is the obvious next step.'},
+ {q:co?'Why '+co+'?':'Why this company?',t:'Something specific about their products and how they win, then why you fit that.'},
+ {q:'Why sales, and why now?',t:'Your time in the OR is your edge: you have seen these tools used on real patients, by real surgeons.'},
+ {q:'Why Dallas?',t:'Forward looking. What you are moving toward.'},
+ {q:'Sell me something. Anything in the room.',t:'Ask a few questions first, find what they need, then pitch only that. Close by asking for the next step.'},
+ {q:'A surgeon loves a competitor\'s product. How do you get them to try ours?',t:'Respect the loyalty, find the one problem their current tool has, offer a low-risk trial in a real case.'},
+ {q:'Tell me about a time you changed someone\'s mind after they said no.',t:'Your story 2 or 3 might fit. What you heard, what you did, what changed.'},
+ {q:'How do you handle rejection?',t:'Short and honest. What you tell yourself, what you do next, a real example.'},
+ {q:'How would you spend your first 90 days in this territory?',t:'Learn the products cold, meet the OR managers and surgeons, map who decides, find the quick wins.'},
+ {q:'Tell me about a goal you set and hit. How did you track it?',t:'A number, a deadline, what you did every week to get there.'},
+ {q:'You are the rep in the OR. How do you earn the staff\'s trust?',t:'You have watched reps from the other side. Say what good ones do and what annoying ones do.'},
+ {q:'What\'s your biggest weakness?',t:'Your weak spot from step 5, plus what you are already doing about it.'},
+ {q:'Do you have any questions for us?',t:'Never say no. Use one or two from your list in step 6.'}];
+ var d=(st.v.dread_q||'').trim();if(d)a.push({q:d,t:'The one you said you dread. Let\'s take the sting out of it.',mine:1});return a}
+function Q(){if(isSales())return salesQ();var co=(st.v.company||'').trim();var a=[
  {q:'Tell me about yourself.',t:'Two minutes, not your whole life. Where you are now, what you\'re great at, why this job is the next step.'},
  {q:co?'Why do you want to work at '+co+'?':'Why do you want this job?',t:'Something specific about them, then something specific about you.'},
  {q:'Why Dallas, and why now?',t:'Keep it forward looking. What you\'re moving toward, not away from.'},
