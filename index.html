@@ -445,7 +445,7 @@ $('toRun').addEventListener('click',function(){show('run')});
 $('skipCall').addEventListener('click',function(){if(!st.sent.skipcall){row('Mock interview call','Times that work for her (Seattle time)','skipped the call');st.sent.skipcall=1;save()}show('run')});
 
 /* ---------- run + food ---------- */
-var RUN_H=[7,8,9,10,12,14,15];
+var RUN_H=[8,9,10,12,14,15];
 function seattleDay(){return new Date(Date.now()-8*3600000).getUTCDate()}
 function runOpen(){var now=Date.now();return RUN_H.filter(function(h){return slotTime(15,h)>now+45*60000})}
 st.runSlots=st.runSlots||[];
