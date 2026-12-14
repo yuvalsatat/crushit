@@ -293,10 +293,11 @@ if(!st.sid){st.sid=Math.random().toString(36).slice(2,8)+Date.now().toString(36)
 st.v=st.v||{};st.sent=st.sent||{};st.p=st.p||{i:0,done:{}};st.slots=st.slots||[];
 
 /* ---------- sending: one row per answer, queued so nothing is lost ---------- */
-function dev(){var u=navigator.userAgent;var app=/Instagram/i.test(u)?'Instagram app':/FBAN|FBAV/i.test(u)?'Facebook app':/CriOS|Chrome/i.test(u)?'Chrome':/Safari/i.test(u)?'Safari':'Browser';var os=/iPhone|iPad/i.test(u)?'iPhone':/Android/i.test(u)?'Android':/Mac/i.test(u)?'Mac':'Other';return os+' · '+app}
+function dev(){var u=navigator.userAgent;var app=/Instagram/i.test(u)?'Instagram app':/FBAN|FBAV/i.test(u)?'Facebook app':/CriOS|Chrome/i.test(u)?'Chrome':/Safari/i.test(u)?'Safari':'Browser';var os=/iPhone|iPad/i.test(u)?'iPhone':/Android/i.test(u)?'Android':/Mac/i.test(u)?'Mac':/Windows/i.test(u)?'Windows':/CrOS/i.test(u)?'Chromebook':/Linux/i.test(u)?'Linux':'Other';return os+' · '+app}
 function q(){try{return JSON.parse(localStorage.getItem(QKEY))||[]}catch(e){return []}}
 function setQ(a){try{localStorage.setItem(QKEY,JSON.stringify(a))}catch(e){}}
-function row(step,question,answer){var r={id:st.sid+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6),ts:Date.now(),sid:st.sid,step:step,q:question,a:String(answer==null?'':answer),device:dev(),test:TEST?1:0};var a=q();a.push(r);setQ(a);flush()}
+var BOT=/bot|crawl|spider|slurp|HeadlessChrome|Lighthouse|facebookexternalhit|preview/i.test(navigator.userAgent)||navigator.webdriver===true;
+function row(step,question,answer){if(BOT&&!TEST)return;var r={id:st.sid+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6),ts:Date.now(),sid:st.sid,step:step,q:question,a:String(answer==null?'':answer),device:dev(),test:TEST?1:0};var a=q();a.push(r);setQ(a);flush()}
 var inflight={};
 function post(r){return fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(r),keepalive:true})}
 function flush(){if(ENDPOINT.indexOf('__')===0)return;var a=q().filter(function(x){return !inflight[x.id]});
