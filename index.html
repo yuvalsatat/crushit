@@ -148,6 +148,7 @@ input:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(229
       <svg class="star-bg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.1 7.1 7.7.7-5.8 5.1 1.8 7.6L12 18l-6.8 4 1.8-7.6-5.8-5.1 7.7-.7z" fill="#E3A72F"/></svg>
     </div>
     <button class="btn go block" id="introGo" type="button" style="margin-top:22px">Let's go</button>
+    <button class="link" id="introAgain" type="button" style="display:none;margin:6px auto 0">Go through it from the start</button>
     <p class="fine">Answer what you can, skip what you can't. "No idea yet" is a real answer.</p>
   </section>
 
@@ -342,10 +343,10 @@ function show(name){st.screen=name;save();
   $('top').classList.toggle('on',isStep||name==='practice');
   if(isStep){$('stepName').innerHTML='<b>Step '+n+' of 7</b> · '+STEPS[n-1];$('barFill').style.width=(n/7*100)+'%'}
   if(name==='practice'){$('stepName').innerHTML='<b>Practice</b> · not the company\'s questions';$('barFill').style.width='100%'}
-  var nav=$('nav');nav.classList.toggle('on',name!=='pintro'&&name!=='intro'&&name!=='end');$('introGo').textContent=(st.started?'Pick up where you left off':"Let's go");
+  var nav=$('nav');nav.classList.toggle('on',name!=='pintro'&&name!=='intro'&&name!=='end');$('introGo').textContent=(st.started?(st.resume==='end'?'See the plan':'Pick up where you left off'):"Let's go");$('introAgain').style.display=st.started?'block':'none';
   $('backBtn').style.display=(name==='intro'||name==='end')?'none':'';if(name==='end'&&!st.sent.end){row('9. The end','Reached the plan screen','yes');st.sent.end=1;save()}
   var nx=$('nextBtn');nx.disabled=false;
-  if(name==='intro')nx.textContent=(st.started?'Pick up where you left off':"Let's go");
+  if(name==='intro')nx.textContent=(st.started?(st.resume==='end'?'See the plan':'Pick up where you left off'):"Let's go");
   else if(name==='7')nx.textContent='Finish';
   else if(name==='practice')nx.textContent='Save & next';
     else nx.textContent='Next';
@@ -360,6 +361,7 @@ $('backBtn').addEventListener('click',function(){var s=st.screen;var n=parseInt(
   if(!isNaN(n)){sendStep(n);show(n===1?'intro':String(n-1));return}
   if(s==='practice'){stopTimer();show('pintro');return}});
 $('introGo').addEventListener('click',function(){st.screen='intro';$('nextBtn').click()});
+$('introAgain').addEventListener('click',function(){show('1')});
 $('pStart').addEventListener('click',function(){show('practice')});
 $('pSkip').addEventListener('click',function(){row('Practice','Practice round','skipped for now');show('end')});
 $('pDone').addEventListener('click',function(){var t=$('pA').value.trim();if(t){var it=Q()[st.p.i];row('Practice',it.q,t+' [time used '+(T-left)+'s]');st.p.i++;save()}stopTimer();show('end')});
@@ -420,9 +422,9 @@ var _show=show;show=function(n){_show(n);allLights()};window.addEventListener('r
 
 /* ---------- start ---------- */
 // "opened" is logged only when "Let's go" is pressed (see the intro handler), so scanners that load or click around write nothing
-var start=st.screen||'intro';if(start==='run')start='end';if(st.resume==='run')st.resume='end';
-if(start!=='intro'&&start!=='end'&&start!=='pintro'&&start!=='practice'){st.resume=start;start='intro'}
-show(start==='practice'?'pintro':start);
+// every visit opens at the start; someone who was already inside gets a button back to where they were
+var prev=st.screen||'intro';if(prev==='run')prev='end';if(prev==='practice')prev='pintro';if(prev!=='intro')st.resume=prev;if(st.resume==='run')st.resume='end';
+show('intro');
 flush();
 })();
 </script>
