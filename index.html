@@ -296,6 +296,7 @@ input:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(229
 var ENDPOINT='https://script.google.com/macros/s/AKfycbzfW1DBYcYoyK1CNTUcsCU3_uKsySmDEIXLmch3KbRyHyTSEdLKSQONEMlEdEhynYpC/exec';
 var TEST=/[?&]test=1/.test(location.search);
 var KEY='crushit_v1', QKEY='crushit_q_v1';
+if(/[?&]fresh=1/.test(location.search)){try{localStorage.removeItem(KEY);localStorage.removeItem(QKEY)}catch(e){}}
 var STEPS=['The job','The interview','You','Your stories','Nerves','The practical stuff','How can I help'];
 var $=function(id){return document.getElementById(id)};
 var st=load();
