@@ -118,6 +118,9 @@ input:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(229
 .day h4{margin:0 0 8px;font-size:15px}
 .done-card{position:relative;overflow:hidden;background:var(--pine);color:#fff;border-radius:var(--r);padding:22px;margin-top:18px;display:none}
 .done-card h2{color:#fff;font-size:30px}
+.dinner{flex-direction:column;margin-top:10px}
+.dinner .chip{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.45);color:#fff}
+.dinner .chip[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--pine)}
 .done-card p{margin:10px 0 0;color:#d9d4dd}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-weight:600;font-size:14.5px;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:all .3s;z-index:9;white-space:nowrap}
 .toast.on{opacity:1;transform:translateX(-50%)}
@@ -265,9 +268,15 @@ input:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(229
     <h2>That's everything.<br><em class="hl">Thank you.</em></h2>
     <span class="tx" style="margin-top:20px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.1 7.1 7.7.7-5.8 5.1 1.8 7.6L12 18l-6.8 4 1.8-7.6-5.8-5.1 7.7-.7z" fill="#E3A72F" stroke="#1C1B20" stroke-width="1.3" stroke-linejoin="round"/></svg>THE PLAN</span>
     <div class="done-card" style="display:block;margin-top:14px">
-      <p class="serif" style="color:#fff;font-size:30px;line-height:1.1;margin:0">Tomorrow, 4 PM:<br>we run together.</p>
-      <p style="font-size:18px">Then food. Then Narcos.</p>
-      <p style="font-size:18px;color:#fff;font-weight:600">And! Claude and I get you ready for Wednesday's interview.</p>
+      <p class="serif" style="color:#fff;font-size:30px;line-height:1.1;margin:0">Tomorrow, 4 PM:<br>We run together.</p>
+      <p style="font-size:18px;color:#fff">I'm cooking dinner. Pick one:</p>
+      <div class="chips dinner" id="dinner">
+        <button class="chip wide" type="button">Chicken fajitas<small>Practice for Texas</small></button>
+        <button class="chip wide" type="button">Creamy chicken pasta<small>Carbs, you earned them</small></button>
+        <button class="chip wide" type="button">Steak and crispy potatoes<small>The big one before the big one</small></button>
+      </div>
+      <p id="dinnerOk" style="font-size:15px;color:#fff;margin-top:10px;min-height:22px"></p>
+      <p style="font-size:18px;color:#fff;font-weight:600">Then me and Claude will get you ready for Wednesday.</p>
       <p>Best Christmas present this year? A Texas-sized offer.</p>
       <p style="color:#fff;font-family:Fraunces,Georgia,serif;font-style:italic;font-size:20px;margin-top:14px">Yuval</p><svg class="star-bg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.1 7.1 7.7.7-5.8 5.1 1.8 7.6L12 18l-6.8 4 1.8-7.6-5.8-5.1 7.7-.7z" fill="#E3A72F"/></svg>
     </div>
@@ -353,6 +362,9 @@ $('pStart').addEventListener('click',function(){show('practice')});
 $('pSkip').addEventListener('click',function(){row('Practice','Practice round','skipped for now');show('end')});
 $('pDone').addEventListener('click',function(){var t=$('pA').value.trim();if(t){var it=Q()[st.p.i];row('Practice',it.q,t+' [time used '+(T-left)+'s]');st.p.i++;save()}stopTimer();show('end')});
 $('practiceAgain').addEventListener('click',function(){show('practice')});
+(function(){var g=$('dinner');var bs=[].slice.call(g.querySelectorAll('.chip'));var name=function(b){return b.childNodes[0].textContent.trim()};
+ var mark=function(){bs.forEach(function(b){b.setAttribute('aria-pressed',name(b)===st.dinner?'true':'false')});$('dinnerOk').textContent=st.dinner?st.dinner+' it is. See you at 4.':''};mark();
+ bs.forEach(function(b){b.addEventListener('click',function(){var n=name(b);if(n===st.dinner)return;st.dinner=n;save();mark();row('9. The end','Dinner pick',n)})})})();
 function toast(t){var el=$('toast');el.textContent=t;el.classList.add('on');setTimeout(function(){el.classList.remove('on')},1800)}
 window.addEventListener('pagehide',function(){var n=parseInt(st.screen,10);if(!isNaN(n))sendStep(n);beaconAll()});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){var n=parseInt(st.screen,10);if(!isNaN(n))sendStep(n);beaconAll()}});
