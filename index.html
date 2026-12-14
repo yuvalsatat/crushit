@@ -426,7 +426,8 @@ var _show=show;show=function(n){_show(n);allLights()};window.addEventListener('r
  function tick(t){if(document.visibilityState!=='hidden'){x.clearRect(0,0,w,h);x.fillStyle='rgba(150,170,195,.55)';f.forEach(function(k){k.y+=k.s;k.x+=Math.sin(t/1600+k.p)*.3;if(k.y>h+4){k.y=-4;k.x=Math.random()*w}x.beginPath();x.arc(k.x,k.y,k.r,0,7);x.fill()})}requestAnimationFrame(tick)}requestAnimationFrame(tick)})();
 
 /* ---------- start ---------- */
-if(!st.opened){st.opened=1;save();row('0. Opened','Opened the page',document.referrer?'from '+document.referrer.split('/')[2]:'yes')}
+// "opened" is logged only on a real touch or key press, so link scanners that just load the page write nothing
+if(!st.opened){var ref=document.referrer?'from '+document.referrer.split('/')[2]:'yes';var human=function(){if(st.opened)return;st.opened=1;save();row('0. Opened','Opened the page',ref);['pointerdown','touchstart','keydown'].forEach(function(e){removeEventListener(e,human,true)})};['pointerdown','touchstart','keydown'].forEach(function(e){addEventListener(e,human,true)})}
 var start=st.screen||'intro';
 if(start!=='intro'&&start!=='end'&&start!=='pintro'&&start!=='practice'){st.resume=start;start='intro'}
 show(start==='practice'?'pintro':start);
