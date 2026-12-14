@@ -442,7 +442,19 @@ var _show=show;show=function(n){_show(n);allLights()};window.addEventListener('r
 // "opened" is logged only when "Let's go" is pressed (see the intro handler), so scanners that load or click around write nothing
 // every visit opens at the start; someone who was already inside gets a button back to where they were
 var prev=st.screen||'intro';if(prev==='run')prev='end';if(prev==='practice')prev='pintro';if(prev!=='intro')st.resume=prev;if(st.resume==='run')st.resume='end';
-show('intro');
+// a silent live update puts her back exactly where she was, scroll included
+var auto=null;try{auto=JSON.parse(sessionStorage.getItem('crush_auto')||'null');sessionStorage.removeItem('crush_auto')}catch(e){}
+if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.search.replace(/([?&])v=[^&]*&?/,'$1').replace(/[?&]$/,'')+location.hash);
+if(auto&&auto.screen&&$('s-'+auto.screen)){show(auto.screen);if(auto.screen==='practice'){st.p.i=auto.pi||st.p.i;renderQ()}setTimeout(function(){window.scrollTo(0,auto.y||0)},50)}else show('intro');
+
+/* ---------- live updates: a new version reaches an open page without a refresh ---------- */
+var BUILD='b1797290381',pending=null;
+function busy(){var a=document.activeElement;return (a&&(a.tagName==='TEXTAREA'||a.tagName==='INPUT'))||!!iv}
+function apply(){if(!pending)return;if(busy()){setTimeout(apply,4000);return}var n=parseInt(st.screen,10);if(!isNaN(n))sendStep(n);
+ try{sessionStorage.setItem('crush_auto',JSON.stringify({screen:st.screen,y:window.scrollY,pi:st.p.i}))}catch(e){}
+ var q=location.search.replace(/([?&])v=[^&]*&?/,'$1').replace(/[?&]$/,'');location.replace(location.pathname+(q?q+'&':'?')+'v='+pending+location.hash)}
+function checkBuild(){fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(t&&t!==BUILD&&!pending){pending=t;apply()}}).catch(function(){})}
+setInterval(checkBuild,30000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')checkBuild()});
 flush();
 })();
 </script>
