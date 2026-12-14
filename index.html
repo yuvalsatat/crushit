@@ -340,7 +340,7 @@ function show(name){st.screen=name;save();
   if(name==='practice')renderQ();
   window.scrollTo(0,0)}
 $('nextBtn').addEventListener('click',function(){var s=st.screen;var n=parseInt(s,10);
-  if(s==='intro'){if(!st.started){st.started=1;save();row('0. Opened','Started the prep','yes')}show(st.resume&&st.resume!=='intro'?st.resume:'1');return}
+  if(s==='intro'){if(!st.started){st.started=1;save();row('0. Opened','Opened the page','pressed Let\'s go'+(document.referrer?' · from '+document.referrer.split('/')[2]:''))}show(st.resume&&st.resume!=='intro'?st.resume:'1');return}
   if(!isNaN(n)){sendStep(n);if(n<7){show(String(n+1))}else{toast('Saved. Thank you!');show('pintro')}return}
   if(s==='practice'){savePractice(true);return}
   if(s==='end'){sendSlots();return}});
@@ -426,8 +426,7 @@ var _show=show;show=function(n){_show(n);allLights()};window.addEventListener('r
  function tick(t){if(document.visibilityState!=='hidden'){x.clearRect(0,0,w,h);x.fillStyle='rgba(150,170,195,.55)';f.forEach(function(k){k.y+=k.s;k.x+=Math.sin(t/1600+k.p)*.3;if(k.y>h+4){k.y=-4;k.x=Math.random()*w}x.beginPath();x.arc(k.x,k.y,k.r,0,7);x.fill()})}requestAnimationFrame(tick)}requestAnimationFrame(tick)})();
 
 /* ---------- start ---------- */
-// "opened" is logged only on a real touch or key press, so link scanners that just load the page write nothing
-if(!st.opened){var ref=document.referrer?'from '+document.referrer.split('/')[2]:'yes';var human=function(){if(st.opened)return;st.opened=1;save();row('0. Opened','Opened the page',ref);['pointerdown','touchstart','keydown'].forEach(function(e){removeEventListener(e,human,true)})};['pointerdown','touchstart','keydown'].forEach(function(e){addEventListener(e,human,true)})}
+// "opened" is logged only when "Let's go" is pressed (see the intro handler), so scanners that load or click around write nothing
 var start=st.screen||'intro';
 if(start!=='intro'&&start!=='end'&&start!=='pintro'&&start!=='practice'){st.resume=start;start='intro'}
 show(start==='practice'?'pintro':start);
